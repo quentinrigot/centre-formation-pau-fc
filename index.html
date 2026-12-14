@@ -427,11 +427,123 @@ Object.assign(LABEL,{assist:"Passe décisive",cf:"Coup franc",faute:"Faute",save
 const label=e=>e.team==="them"?(e.a==="goal"?"But encaissé":LABEL[e.a]+" (adv.)"):LABEL[e.a];
 const ZONES=["Défensive","Médiane","Offensive"];
 const KEY="codage-u16-v1";
+// Données sportives 2026-2027 vérifiées le 14/12/2026.
+// Les classements sont ceux des championnats (les coupes sont dans le calendrier uniquement).
+const OFFICIAL_TEAM_DATA={
+  u14:{
+    competition:"U14 Ligue · Phase 1 · Poule F",
+    standings:[
+      {name:"FCE Merignac Arlac",pts:27,j:9,g:9,n:0,p:0,bp:32,bc:9},
+      {name:"Stade Montois",pts:19,j:9,g:6,n:1,p:2,bp:25,bc:17},
+      {name:"Pau FC",pts:18,j:9,g:6,n:0,p:3,bp:26,bc:19},
+      {name:"Pessacais Stade UC",pts:16,j:9,g:5,n:1,p:3,bp:27,bc:22},
+      {name:"Bassin Arcachon FC",pts:15,j:9,g:5,n:0,p:4,bp:28,bc:22},
+      {name:"Anglet Genets Foot",pts:9,j:9,g:3,n:0,p:6,bp:16,bc:19},
+      {name:"Talence FC",pts:9,j:9,g:3,n:0,p:6,bp:10,bc:21},
+      {name:"Biarritz Jeanne d'Arc",pts:9,j:9,g:3,n:0,p:6,bp:11,bc:22},
+      {name:"St Andre Cubzac FC",pts:7,j:9,g:2,n:1,p:6,bp:18,bc:25},
+      {name:"Garazi St Jean P.P.",pts:4,j:9,g:1,n:1,p:7,bp:19,bc:36}
+    ],
+    fixtures:[]
+  },
+  u15:{
+    competition:"U15 Régional 1 · Poule B",
+    standings:[
+      {name:"Merignacais SA",pts:28,j:10,g:9,n:1,p:0,bp:37,bc:12},
+      {name:"Bayonne Croises",pts:24,j:10,g:8,n:0,p:2,bp:22,bc:13},
+      {name:"Pau FC",pts:23,j:10,g:7,n:2,p:1,bp:30,bc:16},
+      {name:"SCS FC",pts:20,j:10,g:6,n:2,p:2,bp:28,bc:21},
+      {name:"Girondins Bordeaux",pts:18,j:10,g:5,n:3,p:2,bp:27,bc:13},
+      {name:"FCE Merignac Arlac",pts:15,j:10,g:4,n:3,p:3,bp:20,bc:16},
+      {name:"Cestas SAG",pts:12,j:10,g:3,n:3,p:4,bp:24,bc:23},
+      {name:"GJ EBO-ESP",pts:10,j:10,g:3,n:1,p:6,bp:15,bc:25},
+      {name:"Villenave Jeunesse",pts:8,j:10,g:2,n:2,p:6,bp:13,bc:23},
+      {name:"Anglet Genets Foot",pts:7,j:10,g:2,n:1,p:7,bp:16,bc:33},
+      {name:"Stade Bordelais",pts:4,j:10,g:1,n:1,p:8,bp:9,bc:28},
+      {name:"Chambery RC",pts:1,j:10,g:0,n:1,p:9,bp:6,bc:24}
+    ],
+    fixtures:[
+      {date:"2026-12-20",time:"10:00",opp:"Lescarien FC",place:"Extérieur",competition:"U15 Coupe Pyrénées"},
+      {date:"2027-01-16",time:"13:00",opp:"FCE Merignac Arlac",place:"Extérieur"},
+      {date:"2027-01-23",time:"13:00",opp:"Anglet Genets Foot",place:"Domicile"},
+      {date:"2027-01-30",time:"15:00",opp:"GJ EBO-ESP",place:"Extérieur"},
+      {date:"2027-02-06",time:"13:00",opp:"SCS FC",place:"Domicile"},
+      {date:"2027-03-06",time:"15:00",opp:"Cestas SAG",place:"Extérieur"},
+      {date:"2027-03-13",time:"13:00",opp:"Bayonne Croises",place:"Domicile"},
+      {date:"2027-03-20",time:"15:00",opp:"Merignacais SA",place:"Extérieur"},
+      {date:"2027-04-03",time:"13:00",opp:"Villenave Jeunesse",place:"Extérieur"},
+      {date:"2027-04-24",time:"13:00",opp:"Stade Bordelais",place:"Domicile"},
+      {date:"2027-05-01",time:"15:00",opp:"Chambery RC",place:"Extérieur"},
+      {date:"2027-05-22",time:"13:00",opp:"FCE Merignac Arlac",place:"Domicile"},
+      {date:"2027-05-29",time:"15:00",opp:"Girondins Bordeaux",place:"Extérieur"}
+    ]
+  },
+  u16:{
+    competition:"U16 Régional 1 · Poule B",
+    standings:[
+      {name:"Pau FC",pts:26,j:10,g:8,n:2,p:0,bp:37,bc:7},
+      {name:"Girondins Bordeaux 21",pts:26,j:10,g:8,n:2,p:0,bp:29,bc:9},
+      {name:"Villenave Jeunesse",pts:21,j:10,g:6,n:3,p:1,bp:19,bc:10},
+      {name:"Cenon US",pts:20,j:10,g:6,n:2,p:2,bp:22,bc:11},
+      {name:"Bordeaux Coqs Rouges",pts:16,j:10,g:5,n:1,p:4,bp:25,bc:24},
+      {name:"Bayonne Aviron",pts:12,j:10,g:4,n:0,p:6,bp:25,bc:28},
+      {name:"Libourne Foot 2024",pts:10,j:10,g:3,n:1,p:6,bp:11,bc:25},
+      {name:"Bassin Arcachon FC",pts:10,j:9,g:3,n:1,p:5,bp:15,bc:18},
+      {name:"Stade Bordelais",pts:10,j:10,g:3,n:1,p:6,bp:14,bc:24},
+      {name:"SCS FC",pts:10,j:10,g:3,n:1,p:6,bp:20,bc:26},
+      {name:"Jeunes de Langon",pts:8,j:9,g:2,n:2,p:5,bp:9,bc:19},
+      {name:"Stade Montois",pts:0,j:10,g:0,n:0,p:10,bp:5,bc:30}
+    ],
+    fixtures:[
+      {date:"2027-01-16",time:"15:00",opp:"Bordeaux Coqs Rouges",place:"Extérieur"},
+      {date:"2027-01-23",time:"15:00",opp:"Libourne Foot 2024",place:"Domicile"},
+      {date:"2027-01-30",time:"15:00",opp:"Stade Bordelais",place:"Extérieur"},
+      {date:"2027-02-06",time:"15:00",opp:"Villenave Jeunesse",place:"Domicile"},
+      {date:"2027-03-06",time:"15:00",opp:"Bayonne Aviron",place:"Extérieur"},
+      {date:"2027-03-13",time:"15:00",opp:"Cenon US",place:"Domicile"},
+      {date:"2027-03-20",time:"13:00",opp:"Jeunes de Langon",place:"Extérieur"},
+      {date:"2027-04-03",time:"15:30",opp:"Stade Montois",place:"Extérieur"},
+      {date:"2027-04-24",time:"15:00",opp:"SCS FC",place:"Domicile"},
+      {date:"2027-05-01",time:"15:00",opp:"Bassin Arcachon FC",place:"Extérieur"},
+      {date:"2027-05-22",time:"15:00",opp:"Bordeaux Coqs Rouges",place:"Domicile"},
+      {date:"2027-05-29",time:"15:00",opp:"Girondins Bordeaux 21",place:"Extérieur"}
+    ]
+  },
+  u18:{
+    competition:"U18 Régional 1 · Poule B",
+    standings:[
+      {name:"Pau FC",pts:30,j:10,g:10,n:0,p:0,bp:46,bc:7},
+      {name:"Bayonne Aviron",pts:24,j:9,g:8,n:0,p:1,bp:32,bc:11},
+      {name:"Merignacais SA 21",pts:22,j:10,g:7,n:1,p:2,bp:27,bc:12},
+      {name:"Villenave Jeunesse 21",pts:21,j:9,g:7,n:0,p:2,bp:21,bc:10},
+      {name:"Cauderan AGJA",pts:18,j:12,g:5,n:3,p:4,bp:24,bc:20},
+      {name:"Ambaresienne ES",pts:15,j:9,g:5,n:0,p:4,bp:20,bc:21},
+      {name:"FCE Merignac Arlac",pts:14,j:8,g:4,n:2,p:2,bp:20,bc:11},
+      {name:"Bayonne Croises",pts:13,j:11,g:4,n:1,p:6,bp:14,bc:21},
+      {name:"Mauleonais SA",pts:13,j:11,g:3,n:4,p:4,bp:24,bc:32},
+      {name:"Leognan USC",pts:11,j:11,g:3,n:2,p:6,bp:14,bc:20},
+      {name:"Stade Bordelais",pts:7,j:10,g:2,n:1,p:7,bp:12,bc:25}
+    ],
+    fixtures:[
+      {date:"2027-01-16",time:"15:00",opp:"Ambaresienne ES",place:"Extérieur"},
+      {date:"2027-01-23",time:"15:00",opp:"Cauderan AGJA",place:"Domicile"},
+      {date:"2027-01-30",time:"15:00",opp:"FCE Merignac Arlac",place:"Extérieur"},
+      {date:"2027-02-06",time:"15:00",opp:"Stade Bordelais",place:"Domicile"},
+      {date:"2027-03-06",time:"15:30",opp:"Mauleonais SA",place:"Extérieur"},
+      {date:"2027-03-13",time:"15:00",opp:"Bayonne Aviron",place:"Domicile"},
+      {date:"2027-03-20",time:"15:00",opp:"Leognan USC",place:"Extérieur"},
+      {date:"2027-04-24",time:"15:00",opp:"Merignacais SA 21",place:"Extérieur"},
+      {date:"2027-05-01",time:"15:00",opp:"Villenave Jeunesse 21",place:"Extérieur"},
+      {date:"2027-05-22",time:"15:00",opp:"Ambaresienne ES",place:"Domicile"},
+      {date:"2027-05-29",time:"15:00",opp:"Bayonne Croises",place:"Extérieur"}
+    ]
+  }
+};
 const TEAM_CONFIG=[
-  {id:"u14",label:"U14",level:"À renseigner",competition:"À renseigner"},
-  {id:"u15",label:"U15",level:"À renseigner",competition:"À renseigner"},
-  {id:"u16",label:"U16",level:"R1",competition:"Régional 1"},
-  {id:"u18",label:"U18",level:"À renseigner",competition:"À renseigner"}
+  {id:"u14",label:"U14",level:"Ligue",competition:"U14 Ligue · Poule F"},
+  {id:"u15",label:"U15",level:"R1",competition:"Régional 1 · Poule B"},
+  {id:"u16",label:"U16",level:"R1",competition:"Régional 1 · Poule B"},
+  {id:"u18",label:"U18",level:"R1",competition:"Régional 1 · Poule B"}
 ];
 const blank=()=>({nameUs:"Pau FC",nameThem:"",date:new Date().toLocaleDateString("fr-FR"),dur:45,half:1,elapsed:0,started:null,kick:{},events:[],lineup:[],subs:[],ends:{},minutes:{}});
 const blankTeam=id=>({match:blank(),roster:Array.from({length:16},(_,i)=>({n:i+1,name:""})),archive:[],notes:{},next:null,news:[],fixtures:[],standings:[],competition:TEAM_CONFIG.find(t=>t.id===id)?.competition||"À renseigner"});
@@ -440,7 +552,18 @@ let canStore=true;
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){canStore=false}
 S.teams=S.teams||{};
 if(!S.teams.u16){S.teams.u16={...blankTeam("u16"),match:S.match||blank(),roster:S.roster||[],archive:S.archive||[],notes:S.notes||{},next:S.next||null,news:S.news||[]}}
-for(const t of TEAM_CONFIG)S.teams[t.id]=Object.assign(blankTeam(t.id),S.teams[t.id]||{});
+for(const t of TEAM_CONFIG){
+  S.teams[t.id]=Object.assign(blankTeam(t.id),S.teams[t.id]||{});
+  const official=OFFICIAL_TEAM_DATA[t.id];
+  if(official){
+    const saved=S.teams[t.id].fixtures||[];
+    const officialKeys=new Set(official.fixtures.map(f=>f.date+"|"+f.opp));
+    const extra=saved.filter(f=>!officialKeys.has(f.date+"|"+f.opp)&&f.date>="2026-12-14");
+    S.teams[t.id].fixtures=[...official.fixtures,...extra].sort((a,b)=>a.date.localeCompare(b.date));
+    S.teams[t.id].standings=official.standings;
+    S.teams[t.id].competition=official.competition;
+  }
+}
 S.activeTeamId=TEAM_CONFIG.some(t=>t.id===S.activeTeamId)?S.activeTeamId:"u16";
 S.logo=S.logo||null;
 for(const key of ["match","roster","archive","notes","next","news"]){
